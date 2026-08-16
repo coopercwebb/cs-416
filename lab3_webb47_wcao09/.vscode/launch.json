@@ -1,0 +1,43 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "2.0.0",
+    "configurations": [
+        {
+            "name": "dbd",
+            "type": "go",
+            "request": "launch",
+            "mode": "auto",
+            "program": "src/cmd/dbd/dbd.go",
+            "args": [
+                "${input:nodesetd_socket}",
+            ],
+        },
+        {
+            "name": "simple",
+            "type": "go",
+            "request": "launch",
+            "mode": "auto",
+            "program": "src/cmd/simple/simple.go",
+            "args": [
+                "${input:nodesetd_socket}",
+            ],
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "nodesetd",
+            "type": "go",
+            "request": "launch",
+            "mode": "auto",
+            "program": "src/lib/nodeset/cmd/nodesetd/nodesetd.go",
+        },
+    ],
+    "inputs": [
+        {
+            "type": "promptString",
+            "id": "nodesetd_socket",
+            "description": "socket of the nodeset daemon"
+        }
+    ]
+}
